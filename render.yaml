@@ -1,0 +1,22 @@
+# Render Blueprint — creates one Docker web service that serves the API and the website.
+# Render → New → Blueprint → pick this repo. You will be asked for the secret values marked sync: false.
+services:
+  - type: web
+    name: crowdsense
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/
+    autoDeploy: true
+    envVars:
+      - key: MONGO_URL
+        sync: false # your MongoDB Atlas connection string (mongodb+srv://...)
+      - key: DB_NAME
+        value: crowdsense
+      - key: EMERGENT_LLM_KEY
+        sync: false # needed for "Predict using camera"; leave empty to show "not yet configured"
+      - key: COOKIE_SECURE
+        value: "1" # Render serves HTTPS, so login cookies are marked Secure
+      - key: CORS_ORIGINS
+        value: "*" # the site and API share one domain; tighten to https://<your-app>.onrender.com if you like
